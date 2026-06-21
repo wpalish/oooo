@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#2f6f6a" />
+  <title>Тренажёр защиты диплома</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <section id="screen-home" class="screen">
+      <header class="home-head">
+        <h1>Тренажёр защиты диплома</h1>
+        <p class="subtitle">Дошкольный комплекс на 100 мест</p>
+      </header>
+
+      <div id="home-stats" class="stats-card" hidden>
+        <div class="stat">
+          <span class="stat-num" id="stat-best">—</span>
+          <span class="stat-lbl">Лучший результат</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-learned">—</span>
+          <span class="stat-lbl">Выучено</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-attempts">—</span>
+          <span class="stat-lbl">Попыток</span>
+        </div>
+      </div>
+      <p id="home-last" class="last-line" hidden></p>
+
+      <div class="menu">
+        <button class="btn btn-primary big" data-action="start-full">Начать тест</button>
+        <button class="btn" data-action="open-themes">Тренировка по темам</button>
+        <button class="btn" data-action="start-cards">Повторение по карточкам</button>
+        <button class="btn" data-action="start-errors">Повторить ошибки <span class="badge" id="badge-errors"></span></button>
+        <button class="btn" data-action="start-marked">Отмеченные вопросы <span class="badge" id="badge-marked"></span></button>
+      </div>
+
+      <div class="menu secondary">
+        <button class="btn btn-ghost" data-action="export">Экспорт вопросов (JSON)</button>
+        <button class="btn btn-danger-ghost" data-action="reset">Сбросить прогресс</button>
+      </div>
+
+      <p class="hint-tip">Совет: проходите тест несколько раз — порядок вопросов и ответов каждый раз меняется.</p>
+    </section>
+
+    <!-- ВЫБОР ТЕМЫ -->
+    <section id="screen-themes" class="screen" hidden>
+      <header class="bar">
+        <button class="icon-btn" data-action="home">‹ Назад</button>
+        <h2>Выбор темы</h2>
+      </header>
+      <div id="themes-list" class="menu"></div>
+    </section>
+
+    <!-- ЭКРАН ВОПРОСА -->
+    <section id="screen-quiz" class="screen" hidden>
+      <header class="bar quiz-bar">
+        <button class="icon-btn" data-action="home">‹ Выйти</button>
+        <span id="quiz-counter" class="counter"></span>
+        <button class="icon-btn mark-btn" data-action="toggle-mark" id="mark-btn">☆ На потом</button>
+      </header>
+
+      <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+
+      <main class="question-area">
+        <p id="question-theme" class="q-theme"></p>
+        <h2 id="question-text" class="q-text"></h2>
+
+        <div id="options" class="options"></div>
+
+        <div id="hint-box" class="hint-box" hidden></div>
+
+        <div id="feedback" class="feedback" hidden></div>
+      </main>
+
+      <div class="quiz-controls">
+        <button class="btn btn-ghost small" data-action="hint" id="hint-btn">💡 Подсказка</button>
+        <label class="auto-toggle">
+          <input type="checkbox" id="auto-advance" /> Автопереход
+        </label>
+      </div>
+
+      <nav class="nav-row">
+        <button class="btn btn-ghost" data-action="prev" id="prev-btn">‹ Назад</button>
+        <button class="btn btn-primary" data-action="submit" id="submit-btn">Ответить</button>
+        <button class="btn btn-ghost" data-action="next" id="next-btn">Далее ›</button>
+      </nav>
+    </section>
+
+    <!-- ЭКРАН РЕЗУЛЬТАТА -->
+    <section id="screen-result" class="screen" hidden>
+      <header class="bar"><h2>Результат</h2></header>
+
+      <div class="result-score">
+        <div id="score-ring" class="score-ring">
+          <span id="score-percent">0%</span>
+        </div>
+        <p id="score-detail" class="score-detail"></p>
+        <p id="score-best" class="score-best"></p>
+      </div>
+
+      <div class="result-actions menu">
+        <button class="btn btn-primary" data-action="retake">Пройти заново</button>
+        <button class="btn" data-action="result-errors">Только ошибки <span class="badge" id="res-badge-errors"></span></button>
+        <button class="btn" data-action="result-marked">Только отмеченные <span class="badge" id="res-badge-marked"></span></button>
+        <button class="btn" data-action="result-random">Случайный порядок</button>
+        <button class="btn btn-ghost" data-action="home">На главную</button>
+      </div>
+
+      <div id="result-lists" class="result-lists"></div>
+    </section>
+
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
